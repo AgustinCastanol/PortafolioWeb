@@ -384,7 +384,7 @@ export const createIsland = ({ root, canvas, pins, reducedMotion }: Options): vo
     const object = mergeByColor(cloud(), false);
     const angle = (i / 4) * Math.PI * 2 + 0.6;
     const radius = 4.6 + (i % 2) * 0.7;
-    object.position.set(Math.sin(angle) * radius, 1.2 + (i % 3) * 0.45, Math.cos(angle) * radius);
+    object.position.set(Math.sin(angle) * radius, 2.1 + (i % 3) * 0.35, Math.cos(angle) * radius);
     object.scale.setScalar(0.55 + (i % 2) * 0.2);
     scene.add(object);
     return { object, angle, radius, speed: 0.025 + i * 0.006 };
