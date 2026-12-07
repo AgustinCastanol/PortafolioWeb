@@ -1,14 +1,13 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { LANDMARKS } from './lib/landmarks';
-
-const localized = z.object({ en: z.string().min(1), es: z.string().min(1) });
-const localizedList = z.object({
-  en: z.array(z.string().min(1)).min(1),
-  es: z.array(z.string().min(1)).min(1),
-});
-const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Expected YYYY-MM');
+import {
+  isOrderedPeriod,
+  landmarkSchema,
+  localized,
+  localizedList,
+  yearMonth,
+} from './content/schemas';
 
 const profile = defineCollection({
   loader: file('src/content/profile.json'),
@@ -39,7 +38,7 @@ const projects = defineCollection({
       title: z.string(),
       order: z.number().int(),
       featured: z.boolean().default(false),
-      landmark: z.enum(LANDMARKS),
+      landmark: landmarkSchema,
       image: image(),
       period: z.string().optional(),
       role: localized.optional(),
@@ -55,15 +54,17 @@ const projects = defineCollection({
 
 const experience = defineCollection({
   loader: file('src/content/experience.json'),
-  schema: z.object({
-    company: z.string(),
-    role: localized,
-    location: z.string().optional(),
-    start: yearMonth,
-    end: yearMonth.nullable(),
-    highlights: localizedList,
-    project: z.string().optional(),
-  }),
+  schema: z
+    .object({
+      company: z.string(),
+      role: localized,
+      location: z.string().optional(),
+      start: yearMonth,
+      end: yearMonth.nullable(),
+      highlights: localizedList,
+      project: reference('projects').optional(),
+    })
+    .refine((d) => isOrderedPeriod(d.start, d.end), { message: 'end must not precede start' }),
 });
 
 const skills = defineCollection({
@@ -79,15 +80,19 @@ const skills = defineCollection({
 
 const credentials = defineCollection({
   loader: file('src/content/credentials.json'),
-  schema: z.object({
-    kind: z.enum(['award', 'certification', 'education']),
-    name: localized,
-    issuer: z.string(),
-    issued: yearMonth,
-    until: yearMonth.optional(),
-    inProgress: z.boolean().default(false),
-    url: z.url().optional(),
-  }),
+  schema: z
+    .object({
+      kind: z.enum(['award', 'certification', 'education']),
+      name: localized,
+      issuer: z.string(),
+      issued: yearMonth,
+      until: yearMonth.optional(),
+      inProgress: z.boolean().default(false),
+      url: z.url().optional(),
+    })
+    .refine((d) => isOrderedPeriod(d.issued, d.until), {
+      message: 'until must not precede issued',
+    }),
 });
 
 export const collections = { profile, projects, experience, skills, credentials };

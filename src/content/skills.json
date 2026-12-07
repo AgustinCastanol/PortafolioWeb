@@ -5,7 +5,6 @@
     "title": { "en": "Backend & Cloud", "es": "Backend y Cloud" },
     "items": [
       { "name": "Node.js / NestJS", "level": "experienced" },
-      { "name": "TypeScript", "level": "experienced" },
       { "name": "PostgreSQL / MySQL", "level": "experienced" },
       { "name": "Google Cloud (GKE, IAM, IaC)", "level": "intermediate" },
       { "name": "AWS Lambda / Serverless", "level": "intermediate" },
@@ -20,10 +19,10 @@
     "items": [
       { "name": "Vue.js / Nuxt", "level": "experienced" },
       { "name": "React / Next.js", "level": "experienced" },
-      { "name": "Astro", "level": "intermediate" },
+      { "name": "TypeScript", "level": "experienced" },
       { "name": "Pinia / Redux", "level": "intermediate" },
       { "name": "Tailwind CSS / SCSS", "level": "experienced" },
-      { "name": "Web performance", "level": "experienced" }
+      { "name": "Vite / Webpack", "level": "intermediate" }
     ]
   },
   {
@@ -32,11 +31,11 @@
     "title": { "en": "DevOps & Architecture", "es": "DevOps y Arquitectura" },
     "items": [
       { "name": "System design & clean architecture", "level": "experienced" },
-      { "name": "CI/CD · GitHub Actions", "level": "experienced" },
+      { "name": "Git / GitHub Actions", "level": "experienced" },
+      { "name": "CI/CD pipelines", "level": "intermediate" },
       { "name": "Docker / Kubernetes", "level": "intermediate" },
       { "name": "Redis / caching", "level": "intermediate" },
-      { "name": "Automated testing", "level": "experienced" },
-      { "name": "Technical leadership · Agile", "level": "experienced" }
+      { "name": "Agile / technical leadership", "level": "experienced" }
     ]
   }
 ]

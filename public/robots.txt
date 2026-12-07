@@ -2,5 +2,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://agustincastañol.com/sitemap.xml
+Sitemap: https://www.acastanol.com.ar/sitemap-index.xml
