@@ -1,0 +1,52 @@
+[
+  {
+    "id": "me",
+    "name": "Agustín Castañol",
+    "role": {
+      "en": "Full Stack Engineer & Platform Architect",
+      "es": "Full Stack Engineer y arquitecto de plataformas"
+    },
+    "location": {
+      "en": "Buenos Aires, Argentina",
+      "es": "Buenos Aires, Argentina"
+    },
+    "headline": {
+      "en": "I build the systems that carry a business from an order to a delivery.",
+      "es": "Construyo los sistemas que llevan a un negocio desde el pedido hasta la entrega."
+    },
+    "bio": {
+      "en": [
+        "That has been the through-line of my work for five years, across three industries: customs at VUCE, B2B logistics at AVE and, today, the wine subscription platform behind Bonvivir at LA NACION.",
+        "My job is to make subscriptions, billing, inventory, fulfilment and logistics interoperate as one coherent system instead of a pile of integrations. I propose the technical direction, design the architecture and lead the team that ships it.",
+        "I work in Node.js, TypeScript and NestJS on Google Cloud, with clean architecture, automated testing and CI/CD as defaults rather than afterthoughts."
+      ],
+      "es": [
+        "Ese fue el hilo conductor de mi trabajo durante cinco años y en tres industrias: comercio exterior en VUCE, logística B2B en AVE y, hoy, la plataforma de suscripciones de vino detrás de Bonvivir en LA NACION.",
+        "Mi trabajo es lograr que suscripciones, facturación, inventario, preparación de pedidos y logística funcionen como un único sistema coherente y no como una pila de integraciones. Propongo la dirección técnica, diseño la arquitectura y lidero al equipo que la entrega.",
+        "Trabajo con Node.js, TypeScript y NestJS sobre Google Cloud, con arquitectura limpia, testing automatizado y CI/CD como punto de partida y no como algo para después."
+      ]
+    },
+    "stats": [
+      { "value": "5+", "label": { "en": "years shipping", "es": "años entregando" } },
+      { "value": "3", "label": { "en": "industries", "es": "industrias" } },
+      { "value": "IWC '25", "label": { "en": "Best E-commerce", "es": "Mejor e-commerce" } }
+    ],
+    "email": "castanolagustin@gmail.com",
+    "phone": "5491123914336",
+    "cv": "/cv/agustin-castanol-cv.pdf",
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/agustin-casta%C3%B1ol/",
+        "icon": "linkedin"
+      },
+      { "label": "GitHub", "url": "https://github.com/AgustinCastanol", "icon": "github" },
+      {
+        "label": "Credly",
+        "url": "https://www.credly.com/users/agustin-castanol",
+        "icon": "credly"
+      },
+      { "label": "Instagram", "url": "https://www.instagram.com/casta_211/", "icon": "instagram" }
+    ]
+  }
+]
