@@ -11,6 +11,13 @@ const whenIdle = (callback: () => void): void => {
   else setTimeout(callback, 300);
 };
 
+/** Creates and immediately releases a throwaway WebGL 2 context. */
+const supportsWebGL2 = (): boolean => {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  return gl !== null;
+};
+
 export const bootIsland = (root: HTMLElement): void => {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-island-canvas]');
   const loading = root.querySelector<HTMLElement>('[data-island-loading]');
@@ -24,6 +31,9 @@ export const bootIsland = (root: HTMLElement): void => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const start = async () => {
+    // WebGL can be disabled by policy or a blocklisted GPU even when the API exists;
+    // probe before downloading three.js so the poster simply stays.
+    if (!supportsWebGL2()) return;
     if (loading) loading.hidden = false;
     try {
       const { createIsland } = await import('./scene');

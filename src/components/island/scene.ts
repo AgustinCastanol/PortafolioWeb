@@ -36,6 +36,7 @@ import {
   type Part,
 } from './models';
 import { pickQuality, shouldDowngrade } from './quality';
+import { latestIntersection } from './visibility';
 
 export interface Pin {
   id: string;
@@ -601,7 +602,7 @@ export const createIsland = ({ root, canvas, pins, reducedMotion }: Options): vo
       }
     }
 
-    let settling = dragging;
+    let settling = false;
 
     if (!reducedMotion) {
       bob = Math.sin(elapsed * 0.9) * 0.12;
@@ -665,8 +666,8 @@ export const createIsland = ({ root, canvas, pins, reducedMotion }: Options): vo
     else stop();
   };
 
-  new IntersectionObserver(([entry]) => {
-    inView = entry?.isIntersecting ?? false;
+  new IntersectionObserver((entries) => {
+    inView = latestIntersection(entries);
     syncRunning();
   }).observe(canvas);
   document.addEventListener('visibilitychange', syncRunning);
