@@ -1,5 +1,6 @@
 ---
 import { localizePath, useTranslations } from '../../i18n/ui';
+import { LANDMARK_ACCENT } from '../../lib/landmarks';
 import type { Locale } from '../../lib/locale';
 import { getProjects } from '../../lib/projects';
 
@@ -68,7 +69,11 @@ const pins = projects.map((p) => ({
       {pins.map((pin) => (
         <li>
           <a href={pin.href} data-pin={pin.id}>
-            <span class:list={['dot', `dot--${pin.landmark}`]} aria-hidden="true" />
+            <span
+              class="dot"
+              style={`background: ${LANDMARK_ACCENT[pin.landmark]}`}
+              aria-hidden="true"
+            />
             {pin.title}
           </a>
         </li>
@@ -204,33 +209,5 @@ const pins = projects.map((p) => ({
     border-radius: 2px;
     rotate: 45deg;
     background: var(--grass);
-  }
-
-  .dot--vineyard {
-    background: #8e3b6b;
-  }
-
-  .dot--warehouse {
-    background: #c96b3c;
-  }
-
-  .dot--townhall {
-    background: #6c8fd1;
-  }
-
-  .dot--orchard {
-    background: #e2533d;
-  }
-
-  .dot--windmill {
-    background: #f2f0e6;
-  }
-
-  .dot--birdhouse {
-    background: #4fa3c7;
-  }
-
-  .dot--mailbox {
-    background: var(--sun);
   }
 </style>

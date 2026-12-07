@@ -18,8 +18,8 @@ Branch: `feat/astro-lowpoly-redesign` (from `develop` @ b448c85) · Delivery: `a
 | --- | --- | --- | --- | --- |
 | T1 | S1, S2, S6 | inline | done | a134ca9, 1e658b4 (verifier fixes) |
 | T2 | S3, S5, S6 | inline | done | 927d3ba |
-| T3 | S4 | inline | done | (this commit) |
-| T4 | S5 | inline | todo | — |
+| T3 | S4 | inline | done | 0ba6ade (verifier running) |
+| T4 | S5 | inline | done | (this commit) |
 | T5 | S5 | inline | todo | — |
 | T6 | S1, S5 | inline | todo | — |
 
@@ -42,3 +42,4 @@ Forecast: ~2500 authored changed lines (exceeds the ~400 budget; delivery strate
 - **L5** (2026-12-07): T1 committed (a134ca9). Native assess: medium / `under_budget` (pending, not auto-reviewed). Independent verifier (Risk item 5): S1 PASS, S2 PASS, S6 PARTIAL. Blockers fixed in 1e658b4: robots.txt pointed at old domain/sitemap; unsourced skills (Astro, Automated testing, Web performance, CI/CD raised to experienced) removed/restored to original levels. Hardened schema from verifier probes: `reference('projects')`, ordered periods; regression tests `src/content/schemas.test.ts`, `src/seo.test.ts`. Statements the verifier could not trace come from LinkedIn Positions descriptions read by the parent. Non-blocking: shipped CV PDF is the old one (4+ years, old dates) — user should replace `public/cv/agustin-castanol-cv.pdf`. Phone number kept: it comes from the old site, not from the export.
 - **L6** (2026-12-07): T2 — native cross-document view transitions (`@view-transition`) chosen over `<ClientRouter />`: zero JS, scripts run on plain page loads. Visual check with headless Chrome at 1440 (day/night) and 500px mobile (Chrome headless min width is 500px). Contrast checked: night water darkened to #2d6a88 for 4.5:1.
 - **L7** (2026-12-07): T2 committed 927d3ba; native assess on b448c85..HEAD: medium / `under_budget` (pending). T3 — procedural island, no GLTF: 7 landmarks built from primitives and merged per colour (3–5 draw calls each), instanced pines/stones/rocks, Lambert flat shading, shadow map baked once (light fixed, camera orbits; floating bob is a camera bob). Lazy boot: three.js fetched only when the island is near the viewport and the main thread is idle; skipped without WebGL 2 or with Save-Data. Loop paused off-screen/hidden; reduced motion renders on demand only. Adaptive quality: DPR cap 1.75, low-end start at 1x without shadows, runtime downgrade when median frame > 22ms. Initial JS ≈ 5 KB gzip; lazy scene chunk 138 KB gzip. RED→GREEN: `quality.test.ts`, `layout.test.ts` (11 tests). Visual check via headless Chrome + SwiftShader, day and night. Hover/click/drag not exercised headlessly.
+- **L8** (2026-12-07): T3 committed 0ba6ade; native assess: medium / `under_budget` (pending). Risk: item 6 (scene interaction has no automated test) → independent browser verifier launched in background. T4 — `/projects/[slug]/` case studies (structured challenge / what I did / outcomes, sticky meta, next-project link), card image morphs into the hero via `view-transition-name`; per-landmark accent shared with the island legend. RED→GREEN `src/lib/sequence.test.ts`.

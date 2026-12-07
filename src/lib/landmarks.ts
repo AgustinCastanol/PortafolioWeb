@@ -13,3 +13,14 @@ export const LANDMARKS = [
 ] as const;
 
 export type Landmark = (typeof LANDMARKS)[number];
+
+/** Accent colour per landmark, shared by the island legend and case-study pages. */
+export const LANDMARK_ACCENT: Record<Landmark, string> = {
+  vineyard: '#8e3b6b',
+  warehouse: '#c96b3c',
+  townhall: '#6c8fd1',
+  orchard: '#e2533d',
+  windmill: '#f2f0e6',
+  birdhouse: '#4fa3c7',
+  mailbox: '#f2a33a',
+};
