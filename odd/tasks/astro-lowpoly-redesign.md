@@ -16,15 +16,15 @@ Branch: `feat/astro-lowpoly-redesign` (from `develop` @ b448c85) · Delivery: `a
 
 | ID | Specs | Route | Status | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | S1, S2, S6 | inline | todo | — |
-| T2 | S3, S5, S6 | inline | todo | — |
+| T1 | S1, S2, S6 | inline | done | a134ca9, 1e658b4 (verifier fixes) |
+| T2 | S3, S5, S6 | inline | done | (this commit) |
 | T3 | S4 | inline | todo | — |
 | T4 | S5 | inline | todo | — |
 | T5 | S5 | inline | todo | — |
 | T6 | S1, S5 | inline | todo | — |
 
 - T1 — Astro scaffold, content collections (profile, projects, experience, skills, certifications), tooling (ESLint flat, Prettier astro, Vitest), remove React/Vite. Risk: item 5 (dependencies/build tooling replaced) → independent verifier.
-- T2 — Design tokens, layout, sections (hero shell, about, projects, experience, skills, certifications, contact, footer), day/night theme.
+- T2 — Design tokens, layout, sections (hero shell, about, projects, experience, skills, certifications, contact incl. EmailJS form, footer), day/night theme, locale-aware components + UI dictionary (moved from T5), island static poster + legend.
 - T3 — Three.js procedural island with project objects, performance guards, accessible fallback.
 - T4 — Project case-study pages `/projects/[slug]` + view transitions (replaces the Fruit Map modal hack).
 - T5 — ES/EN i18n routing and UI dictionary.
@@ -39,3 +39,5 @@ Forecast: ~2500 authored changed lines (exceeds the ~400 budget; delivery strate
 - **L2** (2026-12-07, user choice): Visual direction "Playful low-poly".
 - **L3** (2026-12-07, user): "si necesitas cosas de mi cv estan en la carpeta @../../Downloads/Basic_LinkedInDataExport_08-25-2026.zip/corregido linkedin.zip/"
 - **L4** (2026-12-07): Versions verified on npm — astro 7.4.14, three 0.187.0, eslint 10.16.0, vitest 5.1.2. Site URL conflict: old SEO used `https://agustincastañol.com`; LinkedIn lists `www.acastanol.com.ar` and Fruit Map lives on `frutiar.acastanol.com.ar` → using `https://www.acastanol.com.ar` (single constant in `astro.config.mjs`). GLTF concern resolved by building the island procedurally.
+- **L5** (2026-12-07): T1 committed (a134ca9). Native assess: medium / `under_budget` (pending, not auto-reviewed). Independent verifier (Risk item 5): S1 PASS, S2 PASS, S6 PARTIAL. Blockers fixed in 1e658b4: robots.txt pointed at old domain/sitemap; unsourced skills (Astro, Automated testing, Web performance, CI/CD raised to experienced) removed/restored to original levels. Hardened schema from verifier probes: `reference('projects')`, ordered periods; regression tests `src/content/schemas.test.ts`, `src/seo.test.ts`. Statements the verifier could not trace come from LinkedIn Positions descriptions read by the parent. Non-blocking: shipped CV PDF is the old one (4+ years, old dates) — user should replace `public/cv/agustin-castanol-cv.pdf`. Phone number kept: it comes from the old site, not from the export.
+- **L6** (2026-12-07): T2 — native cross-document view transitions (`@view-transition`) chosen over `<ClientRouter />`: zero JS, scripts run on plain page loads. Visual check with headless Chrome at 1440 (day/night) and 500px mobile (Chrome headless min width is 500px). Contrast checked: night water darkened to #2d6a88 for 4.5:1.

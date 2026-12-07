@@ -1,0 +1,232 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import { localizePath, pick, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getEntry('profile', 'me');
+if (!profile) throw new Error('Missing profile entry');
+const { name, role, headline, stats, cv } = profile.data;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sky" aria-hidden="true">
+    <span class="sun"></span>
+    <span class="cloud cloud--a"></span>
+    <span class="cloud cloud--b"></span>
+  </div>
+
+  <div class="container grid">
+    <div class="copy">
+      <p class="kicker">{t('hero.kicker')}</p>
+      <h1 id="hero-title">{name}</h1>
+      <p class="role">{pick(role, locale)}</p>
+      <p class="lead">{pick(headline, locale)}</p>
+
+      <div class="ctas">
+        <a class="btn btn--primary" href={localizePath('/#projects', locale)}>
+          {t('hero.ctaProjects')}
+          <Icon name="arrow-right" />
+        </a>
+        <a class="btn" href={cv} download>
+          <Icon name="download" />
+          {t('hero.ctaCv')}
+        </a>
+      </div>
+
+      <dl class="stats">
+        {stats.map((stat) => (
+          <div class="stat panel">
+            <dt>{pick(stat.label, locale)}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="stage">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: var(--space-7) var(--space-8);
+    border-bottom: var(--border);
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 70%);
+    transition: background var(--dur) ease;
+  }
+
+  .sun {
+    position: absolute;
+    top: 1.5rem;
+    left: calc(50% - 30px);
+    width: 64px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+    border: var(--border);
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--sun) 25%, transparent);
+  }
+
+  /* At night the sun becomes a crescent moon. */
+  :global([data-theme='night']) .sun {
+    background: #f4e7c5;
+    box-shadow: inset -18px -6px 0 0 color-mix(in srgb, var(--sky-top) 80%, #000);
+  }
+
+  .cloud {
+    position: absolute;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: var(--border);
+    opacity: 0.9;
+  }
+
+  .cloud::before {
+    content: '';
+    position: absolute;
+    left: 22%;
+    bottom: 40%;
+    width: 46%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: inherit;
+    border: inherit;
+    border-bottom-color: transparent;
+  }
+
+  .cloud--a {
+    top: 2.5rem;
+    left: 26%;
+    width: 120px;
+  }
+
+  .cloud--b {
+    bottom: 2.5rem;
+    left: 36%;
+    width: 90px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cloud {
+      animation: drift 38s ease-in-out infinite alternate;
+    }
+
+    .cloud--b {
+      animation-duration: 46s;
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes drift {
+      to {
+        translate: 60px 0;
+      }
+    }
+  }
+
+  :global([data-theme='night']) .cloud {
+    opacity: 0.25;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    line-height: 0.95;
+  }
+
+  .role {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    color: var(--grass-ink);
+  }
+
+  .lead {
+    font-size: 1.2rem;
+    max-width: 34ch;
+    color: var(--ink);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: var(--space-2) var(--space-4);
+    box-shadow: 3px 3px 0 var(--line);
+  }
+
+  .stat dd {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  .stat dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .stage {
+    position: relative;
+    min-width: 0;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sun {
+      left: auto;
+      right: 1.25rem;
+      width: 48px;
+    }
+
+    .cloud {
+      display: none;
+    }
+  }
+</style>

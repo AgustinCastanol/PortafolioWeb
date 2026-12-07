@@ -1,20 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-
-const profile = await getEntry('profile', 'me');
-if (!profile) throw new Error('Missing profile entry');
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+import HomePage from '../components/HomePage.astro';
 ---
 
-<BaseLayout title={profile.data.name} description={profile.data.headline.en}>
-  <main>
-    <h1>{profile.data.name}</h1>
-    <p>{profile.data.role.en}</p>
-    <ul>
-      {projects.map((p) => (
-        <li>{p.data.title}</li>
-      ))}
-    </ul>
-  </main>
-</BaseLayout>
+<HomePage locale="en" />

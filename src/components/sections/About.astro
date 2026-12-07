@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import avatar from '../../assets/img/sticker.png';
+import { pick, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getEntry('profile', 'me');
+if (!profile) throw new Error('Missing profile entry');
+const { bio, location } = profile.data;
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container grid">
+    <figure class="avatar panel reveal">
+      <Image
+        src={avatar}
+        alt={t('about.avatar')}
+        widths={[240, 420]}
+        sizes="(max-width: 760px) 240px, 320px"
+        loading="lazy"
+      />
+      <figcaption>
+        <Icon name="map-pin" size={16} />
+        {pick(location, locale)}
+      </figcaption>
+    </figure>
+
+    <div class="text">
+      <div class="section-head">
+        <p class="kicker">{t('about.kicker')}</p>
+        <h2 id="about-title" class="section-title">
+          {t('about.title')}
+        </h2>
+      </div>
+      {pick(bio, locale).map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .avatar {
+    position: relative;
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    background: var(--sky-bottom);
+    rotate: -2deg;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .avatar :global(img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 75%;
+    border-radius: var(--radius-sm);
+    background: var(--sky-top);
+    border: var(--border);
+  }
+
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    margin-top: var(--space-3);
+    font-family: var(--font-display);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .text .section-head {
+    margin-bottom: var(--space-2);
+  }
+
+  .text p:not(.kicker) {
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  .text > p:first-of-type {
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .avatar {
+      width: min(260px, 80%);
+      justify-self: center;
+    }
+  }
+</style>
