@@ -77,6 +77,12 @@ const pins = projects.map((p) => ({
   </nav>
 </div>
 
+<script>
+  import { bootIsland } from './boot';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-island]')) bootIsland(root);
+</script>
+
 <style>
   .island {
     display: grid;
