@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { localizePath, pick, useTranslations } from '../i18n/ui';
+import type { Locale } from '../lib/locale';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  size?: 'large' | 'small';
+}
+
+const { project, locale, size = 'large' } = Astro.props;
+const t = useTranslations(locale);
+const { title, image, period, summary, tags, award, links } = project.data;
+const href = localizePath(`/projects/${project.id}/`, locale);
+---
+
+<article class:list={['card panel reveal', `card--${size}`]} data-project={project.id}>
+  <div class="media">
+    <Image
+      src={image}
+      alt=""
+      widths={size === 'large' ? [400, 720, 1040] : [320, 560]}
+      sizes={size === 'large' ? '(max-width: 760px) 92vw, 540px' : '(max-width: 760px) 92vw, 340px'}
+      loading="lazy"
+      style={`view-transition-name: project-${project.id}`}
+    />
+    {award && (
+      <span class="ribbon">
+        <Icon name="award" />
+        {pick(award, locale)}
+      </span>
+    )}
+  </div>
+
+  <div class="body">
+    <header>
+      <h3>
+        <a class="stretched" href={href}>
+          {title}
+        </a>
+      </h3>
+      {period && <p class="period">{period}</p>}
+    </header>
+    <p class="summary">{pick(summary, locale)}</p>
+    {tags.length > 0 && (
+      <ul class="tags" role="list">
+        {tags.map((tag) => (
+          <li class="tag">{tag}</li>
+        ))}
+      </ul>
+    )}
+    <footer>
+      <span class="more" aria-hidden="true">
+        {size === 'large' ? t('projects.caseStudy') : t('projects.details')}
+        <Icon name="arrow-right" size={18} />
+      </span>
+      <div class="external">
+        {links.demo && (
+          <a
+            class="icon-btn"
+            href={links.demo}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${t('projects.demo')}: ${title}`}
+          >
+            <Icon name="arrow-up-right" />
+          </a>
+        )}
+        {links.github && (
+          <a
+            class="icon-btn"
+            href={links.github}
+            target="_blank"
+            rel="noopener"
+            aria-label={`${t('projects.code')}: ${title}`}
+          >
+            <Icon name="github" />
+          </a>
+        )}
+      </div>
+    </footer>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition:
+      translate var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .card:hover,
+  .card:focus-within {
+    translate: -3px -3px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .media {
+    position: relative;
+    border-bottom: var(--border);
+    background: var(--bg-sunken);
+  }
+
+  .media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: scale 600ms var(--ease-out);
+  }
+
+  .card:hover .media :global(img) {
+    scale: 1.04;
+  }
+
+  .ribbon {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    flex: 1;
+    align-content: start;
+  }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  h3 {
+    font-size: 1.7rem;
+  }
+
+  .card--small h3 {
+    font-size: 1.35rem;
+  }
+
+  .stretched {
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable; nested links sit above this layer. */
+  .stretched::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .stretched:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.stretched:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  .period {
+    font-family: var(--font-display);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .summary {
+    color: var(--ink-soft);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: 800;
+    color: var(--grass-ink);
+  }
+
+  .card:hover .more :global(svg) {
+    translate: 4px 0;
+  }
+
+  .more :global(svg) {
+    transition: translate var(--dur) var(--ease-spring);
+  }
+
+  .external {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: var(--space-2);
+  }
+</style>

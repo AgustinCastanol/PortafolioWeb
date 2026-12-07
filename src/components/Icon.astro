@@ -1,0 +1,77 @@
+---
+/**
+ * Build-time inline SVG icons. Nothing ships to the client but the markup.
+ * UI glyphs come from Lucide (ISC), brand marks from Simple Icons (CC0).
+ */
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  Award,
+  Download,
+  Globe,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Menu,
+  Moon,
+  Send,
+  ShieldCheck,
+  Sun,
+  X,
+} from 'lucide-static';
+import { siCredly, siGithub, siInstagram, siWhatsapp } from 'simple-icons';
+
+const lucide = {
+  'arrow-left': ArrowLeft,
+  'arrow-right': ArrowRight,
+  'arrow-up': ArrowUp,
+  'arrow-up-right': ArrowUpRight,
+  award: Award,
+  download: Download,
+  globe: Globe,
+  'graduation-cap': GraduationCap,
+  mail: Mail,
+  'map-pin': MapPin,
+  menu: Menu,
+  moon: Moon,
+  send: Send,
+  'shield-check': ShieldCheck,
+  sun: Sun,
+  x: X,
+};
+
+// LinkedIn is not distributed by Simple Icons; this is a plain "in" glyph.
+const LINKEDIN_PATH =
+  'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.38 2.55 4.38 5.85V21h-4v-5.7c0-1.36-.03-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3V21H9V9Z';
+
+const brands = {
+  github: siGithub.path,
+  credly: siCredly.path,
+  instagram: siInstagram.path,
+  whatsapp: siWhatsapp.path,
+  linkedin: LINKEDIN_PATH,
+};
+
+export type IconName = keyof typeof lucide | keyof typeof brands;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+
+const svg =
+  name in lucide
+    ? lucide[name as keyof typeof lucide]
+        .replace(/class="[^"]*"/, '')
+        .replace(/width="\d+"/, `width="${size}"`)
+        .replace(/height="\d+"/, `height="${size}"`)
+        .replace('<svg', `<svg aria-hidden="true" focusable="false" class="${className ?? ''}"`)
+    : `<svg aria-hidden="true" focusable="false" class="${className ?? ''}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor"><path d="${brands[name as keyof typeof brands]}"/></svg>`;
+---
+
+<Fragment set:html={svg} />

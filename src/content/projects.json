@@ -1,0 +1,163 @@
+[
+  {
+    "id": "bonvivir",
+    "title": "Bonvivir",
+    "order": 1,
+    "featured": true,
+    "landmark": "vineyard",
+    "image": "../assets/img/project-7.png",
+    "period": "2023 — now",
+    "role": {
+      "en": "Full Stack Engineer · Platform architect @ LA NACION",
+      "es": "Full Stack Engineer · Arquitecto de la plataforma @ LA NACION"
+    },
+    "summary": {
+      "en": "Wine subscription club platform: from the moment a subscription is created to the moment each order is loaded for dispatch.",
+      "es": "Plataforma del club de suscripción de vinos: desde que se crea una suscripción hasta que cada pedido se carga para despacho."
+    },
+    "challenge": {
+      "en": "Subscriptions, billing, order preparation and dispatch lived in disconnected business areas joined by manual handoffs.",
+      "es": "Suscripciones, facturación, preparación de pedidos y despacho vivían en áreas desconectadas, unidas por traspasos manuales."
+    },
+    "solution": {
+      "en": "I own the end-to-end architecture and designed how those areas interoperate as a single system, replacing manual handoffs with automated flows. I propose the technical direction with business owners and coordinate the team's weekly delivery.",
+      "es": "Soy responsable de la arquitectura de punta a punta y diseñé cómo esas áreas interoperan como un único sistema, reemplazando traspasos manuales por flujos automatizados. Propongo la dirección técnica junto a las áreas de negocio y coordino la entrega semanal del equipo."
+    },
+    "outcomes": {
+      "en": [
+        "IWC 2025 award for Best E-commerce Website",
+        "Web performance improved by 60%",
+        "Clean architecture, automated testing and CI/CD across all modules"
+      ],
+      "es": [
+        "Premio IWC 2025 a la Mejor Web de E-commerce",
+        "Performance web mejorada un 60%",
+        "Arquitectura limpia, testing automatizado y CI/CD en todos los módulos"
+      ]
+    },
+    "award": { "en": "IWC 2025 · Best E-commerce", "es": "IWC 2025 · Mejor e-commerce" },
+    "tags": ["TypeScript", "Node.js", "NestJS", "Google Cloud", "CI/CD"],
+    "links": { "demo": "https://bonvivir.com/" }
+  },
+  {
+    "id": "ave",
+    "title": "AVE",
+    "order": 2,
+    "featured": true,
+    "landmark": "warehouse",
+    "image": "../assets/img/project-4.png",
+    "period": "2022 — 2023",
+    "role": {
+      "en": "Full Stack Engineer → Solution Architect",
+      "es": "Full Stack Engineer → Arquitecto de soluciones"
+    },
+    "summary": {
+      "en": "B2B automation platform that carries a client from supplier quote to automated customer response, order and shipment management.",
+      "es": "Plataforma de automatización B2B que lleva al cliente desde la cotización del proveedor hasta la respuesta automática, el pedido y la gestión del envío."
+    },
+    "challenge": {
+      "en": "Structural problems in the quoting and order-management flows were blocking delivery across the platform.",
+      "es": "Problemas estructurales en los flujos de cotización y gestión de pedidos bloqueaban la entrega en toda la plataforma."
+    },
+    "solution": {
+      "en": "Built the core platform, then defined the architecture standards, module boundaries and clean-architecture conventions so new modules could be added without reworking existing ones.",
+      "es": "Construí la plataforma central y después definí los estándares de arquitectura, los límites entre módulos y las convenciones de arquitectura limpia para sumar módulos nuevos sin reescribir los existentes."
+    },
+    "outcomes": {
+      "en": [
+        "Deployment time cut by 80% with CI/CD",
+        "Projected 60% reduction in operating expenses",
+        "Led the technology teams and a shift in agile methodology"
+      ],
+      "es": [
+        "Tiempo de despliegue reducido un 80% con CI/CD",
+        "Reducción proyectada del 60% en gastos operativos",
+        "Lideré los equipos de tecnología y un cambio de metodología ágil"
+      ]
+    },
+    "tags": ["B2B", "Automation", "CI/CD", "API integrations"],
+    "links": { "demo": "https://soyave.com/" }
+  },
+  {
+    "id": "vuce",
+    "title": "VUCE",
+    "order": 3,
+    "featured": true,
+    "landmark": "townhall",
+    "image": "../assets/img/project-5.png",
+    "period": "2021 — 2022",
+    "role": { "en": "Full Stack Engineer", "es": "Full Stack Engineer" },
+    "summary": {
+      "en": "Argentina's foreign trade single window: the web application where customs orders and their procedures are created, tracked and managed.",
+      "es": "Ventanilla Única de Comercio Exterior de Argentina: la aplicación web donde se crean, siguen y gestionan las órdenes aduaneras y sus trámites."
+    },
+    "solution": {
+      "en": "Built the customs order application for importers and customs agents, migrated the agency's internal management apps and designed an automated back-office flow that replaced manual steps.",
+      "es": "Construí la aplicación de órdenes aduaneras para importadores y despachantes, migré las aplicaciones internas del organismo y diseñé un flujo de back-office automatizado que reemplazó pasos manuales."
+    },
+    "outcomes": {
+      "en": [
+        "Better experience for importers and customs agents",
+        "Manual back-office steps replaced by an automated flow"
+      ],
+      "es": [
+        "Mejor experiencia para importadores y despachantes",
+        "Pasos manuales de back-office reemplazados por un flujo automatizado"
+      ]
+    },
+    "tags": ["GovTech", "Back-office", "Migration"],
+    "links": { "demo": "https://ci.vuce.gob.ar/" }
+  },
+  {
+    "id": "fruit-map",
+    "title": "Fruit Map",
+    "order": 4,
+    "featured": true,
+    "landmark": "orchard",
+    "image": "../assets/img/project-8.png",
+    "summary": {
+      "en": "Interactive fruit map built with Svelte SSR, featuring a Stardew Valley aesthetic and View Transitions.",
+      "es": "Mapa de frutas interactivo hecho con Svelte SSR, con estética Stardew Valley y View Transitions."
+    },
+    "tags": ["Svelte", "SSR", "View Transitions", "Maps"],
+    "links": { "demo": "https://frutiar.acastanol.com.ar" }
+  },
+  {
+    "id": "industrial-iot",
+    "title": "Industrial IoT",
+    "order": 5,
+    "landmark": "windmill",
+    "image": "../assets/img/project-2.jpg",
+    "summary": {
+      "en": "Real-time industrial IoT ingestion and monitoring: hardware sensors integrated with cloud dashboards.",
+      "es": "Ingesta y monitoreo industrial IoT en tiempo real: sensores de hardware integrados con dashboards en la nube."
+    },
+    "tags": ["IoT", "Real-time", "Cloud"]
+  },
+  {
+    "id": "twitter-clone",
+    "title": "Twitter Clone",
+    "order": 6,
+    "landmark": "birdhouse",
+    "image": "../assets/img/project-1.jpg",
+    "summary": {
+      "en": "Full-featured Twitter clone with Vue, Vuex state management and a Firebase real-time backend.",
+      "es": "Clon de Twitter completo con Vue, manejo de estado con Vuex y backend en tiempo real con Firebase."
+    },
+    "tags": ["Vue", "Vuex", "Firebase"],
+    "links": { "github": "https://github.com/AgustinCastanol/Twitter-Clone-Vue" }
+  },
+  {
+    "id": "diaries-api",
+    "title": "Diaries REST API",
+    "order": 7,
+    "landmark": "mailbox",
+    "image": "../assets/img/project-3.jpg",
+    "summary": {
+      "en": "Type-safe REST API for diary management built with TypeScript and Express.",
+      "es": "API REST tipada para gestionar diarios, hecha con TypeScript y Express."
+    },
+    "tags": ["TypeScript", "Express", "REST"],
+    "links": { "github": "https://github.com/AgustinCastanol/apiRestFromDiaries" }
+  }
+]

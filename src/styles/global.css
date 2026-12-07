@@ -1,0 +1,382 @@
+/* ==========================================================================
+   Design tokens — "Playful low-poly"
+   Warm, cozy palette with chunky game-UI panels. Day is the default theme;
+   night is applied with [data-theme='night'] on <html>.
+   ========================================================================== */
+:root {
+  --font-display: 'Pixelify Sans Variable', ui-monospace, monospace;
+  --font-body: 'Nunito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Palette — day */
+  --bg: #fff7ea;
+  --bg-sunken: #fbeedb;
+  --surface: #fffdf8;
+  --ink: #2d1e12;
+  --ink-soft: #5c4632;
+  --line: #2d1e12;
+  --grass: #5baa3c;
+  --grass-ink: #2f6b1f;
+  --sun: #f2a33a;
+  --on-sun: #2d1e12;
+  --berry: #b83a36;
+  --on-berry: #fff7ea;
+  --water: #4fa3c7;
+  --sky-top: #ffd2a1;
+  --sky-bottom: #fff3df;
+  --focus: #1d6fb8;
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --border: 3px solid var(--line);
+  --shadow: 4px 4px 0 var(--line);
+  --shadow-lift: 7px 7px 0 var(--line);
+
+  /* Spacing & layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+  --container: min(1120px, 100% - 2.5rem);
+  --header-h: 4.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur: 260ms;
+
+  color-scheme: light;
+}
+
+:root[data-theme='night'] {
+  --bg: #1b1a2e;
+  --bg-sunken: #151427;
+  --surface: #26253f;
+  --ink: #fff1dc;
+  --ink-soft: #d3c6ae;
+  --line: #0c0b16;
+  --grass: #6fbf4f;
+  --grass-ink: #9be07a;
+  --sun: #ffb547;
+  --on-sun: #1b1a2e;
+  --berry: #e0625d;
+  --on-berry: #1b1a2e;
+  --water: #2d6a88;
+  --sky-top: #1d2350;
+  --sky-bottom: #3a2f5c;
+  --focus: #8cc8ff;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--dur) ease,
+    color var(--dur) ease;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+  letter-spacing: 0.01em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--sun);
+  color: var(--on-sun);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  text-decoration: none;
+  translate: 0 -200%;
+  transition: translate var(--dur) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  translate: 0 0;
+}
+
+/* ==========================================================================
+   Layout primitives
+   ========================================================================== */
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-9) 0;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: 46rem;
+}
+
+.kicker {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grass-ink);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   Panels & buttons — chunky game UI
+   ========================================================================== */
+.panel {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  --btn-bg: var(--surface);
+  --btn-fg: var(--ink);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-2) var(--space-5);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    translate var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+.btn:hover {
+  translate: -2px -2px;
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.btn:active {
+  translate: 3px 3px;
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.btn--primary {
+  --btn-bg: var(--sun);
+  --btn-fg: var(--on-sun);
+}
+
+.btn--grass {
+  --btn-bg: var(--grass);
+  --btn-fg: #1a2d10;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 var(--line);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    translate var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.icon-btn:hover {
+  translate: -1px -1px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.icon-btn:active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.6rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.15rem 0.65rem;
+  background: var(--berry);
+  color: var(--on-berry);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.ribbon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ==========================================================================
+   Scroll reveal — progressive enhancement, CSS only.
+   ========================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        translate: 0 2rem;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

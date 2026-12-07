@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label={label}>
+  <Icon name="sun" class="icon-sun" />
+  <Icon name="moon" class="icon-moon" />
+</button>
+
+<script>
+  import { applyTheme, currentTheme } from '../scripts/theme';
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    const sync = () => button.setAttribute('aria-pressed', String(currentTheme() === 'night'));
+    sync();
+    button.addEventListener('click', () => {
+      applyTheme(currentTheme() === 'night' ? 'day' : 'night');
+      sync();
+    });
+  }
+</script>
+
+<style>
+  .theme-toggle :global(.icon-moon) {
+    display: none;
+  }
+
+  :global([data-theme='night']) .theme-toggle :global(.icon-sun) {
+    display: none;
+  }
+
+  :global([data-theme='night']) .theme-toggle :global(.icon-moon) {
+    display: block;
+  }
+</style>

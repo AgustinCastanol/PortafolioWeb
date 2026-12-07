@@ -1,8 +1,12 @@
 node_modules
 dist
-build
+.astro
 coverage
 .vscode
 .idea
-*.lock
 package-lock.json
+openspec
+odd
+.agent
+.opencode
+.atl

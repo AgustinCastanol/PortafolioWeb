@@ -1,0 +1,312 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizePath, pick, useTranslations } from '../i18n/ui';
+import { LANDMARK_ACCENT } from '../lib/landmarks';
+import type { Locale } from '../lib/locale';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  next: Project;
+  locale: Locale;
+}
+
+const { project, next, locale } = Astro.props;
+const t = useTranslations(locale);
+const { title, image, period, role, summary, challenge, solution, outcomes, award, tags, links } =
+  project.data;
+const description = pick(summary, locale);
+---
+
+<BaseLayout
+  title={`${title} — Agustín Castañol`}
+  description={description}
+  locale={locale}
+  path={`/projects/${project.id}/`}
+>
+  <article class="case" style={`--accent: ${LANDMARK_ACCENT[project.data.landmark]}`}>
+    <header class="container head">
+      <a class="back" href={localizePath('/#projects', locale)}>
+        <Icon name="arrow-left" size={18} />
+        {t('case.back')}
+      </a>
+      {award && (
+        <p class="ribbon">
+          <Icon name="award" />
+          {pick(award, locale)}
+        </p>
+      )}
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+    </header>
+
+    <div class="container media panel">
+      <Image
+        src={image}
+        alt={title}
+        widths={[640, 960, 1280]}
+        sizes="(max-width: 1120px) 94vw, 1080px"
+        loading="eager"
+        fetchpriority="high"
+        style={`view-transition-name: project-${project.id}`}
+      />
+    </div>
+
+    <div class="container body">
+      <aside class="meta panel" aria-label={title}>
+        <dl>
+          {role && (
+            <div>
+              <dt>{t('case.role')}</dt>
+              <dd>{pick(role, locale)}</dd>
+            </div>
+          )}
+          {period && (
+            <div>
+              <dt>{t('case.period')}</dt>
+              <dd>{period}</dd>
+            </div>
+          )}
+          {tags.length > 0 && (
+            <div>
+              <dt>{t('case.stack')}</dt>
+              <dd>
+                <ul class="tags" role="list">
+                  {tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )}
+        </dl>
+        {(links.demo || links.github) && (
+          <div class="links">
+            {links.demo && (
+              <a class="btn btn--primary" href={links.demo} target="_blank" rel="noopener">
+                {t('projects.demo')}
+                <Icon name="arrow-up-right" />
+              </a>
+            )}
+            {links.github && (
+              <a class="btn" href={links.github} target="_blank" rel="noopener">
+                <Icon name="github" />
+                {t('projects.code')}
+              </a>
+            )}
+          </div>
+        )}
+      </aside>
+
+      <div class="story">
+        {challenge && (
+          <section>
+            <h2>{t('case.challenge')}</h2>
+            <p>{pick(challenge, locale)}</p>
+          </section>
+        )}
+        {solution && (
+          <section>
+            <h2>{t('case.solution')}</h2>
+            <p>{pick(solution, locale)}</p>
+          </section>
+        )}
+        {outcomes && (
+          <section>
+            <h2>{t('case.outcomes')}</h2>
+            <ul class="outcomes" role="list">
+              {pick(outcomes, locale).map((item) => (
+                <li class="panel">
+                  <span class="coin" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+
+    <nav class="container next" aria-label={t('case.next')}>
+      <a class="panel" href={localizePath(`/projects/${next.id}/`, locale)}>
+        <span class="kicker">{t('case.next')}</span>
+        <span class="next-title">
+          {next.data.title} <Icon name="arrow-right" />
+        </span>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    text-decoration: underline wavy var(--grass) 2px;
+    text-underline-offset: 6px;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.75rem);
+    text-decoration: underline var(--accent) 0.12em;
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: none;
+  }
+
+  .head .lead {
+    max-width: 52ch;
+    font-size: 1.25rem;
+  }
+
+  .media {
+    padding: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .media :global(img) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+    margin-top: var(--space-8);
+  }
+
+  .meta {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  dl {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  dt {
+    font-family: var(--font-display);
+    color: var(--grass-ink);
+  }
+
+  dd {
+    font-weight: 700;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .links {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .story {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .story h2 {
+    margin-bottom: var(--space-3);
+    font-size: 1.8rem;
+  }
+
+  .story p {
+    max-width: 64ch;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+
+  .outcomes {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .outcomes li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--line);
+  }
+
+  .coin {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: var(--border);
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: inset -4px -3px 0 rgb(0 0 0 / 0.15);
+  }
+
+  .next {
+    margin-top: var(--space-9);
+  }
+
+  .next a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-6);
+    text-decoration: none;
+    transition:
+      translate var(--dur) var(--ease-out),
+      box-shadow var(--dur) var(--ease-out);
+  }
+
+  .next a:hover {
+    translate: -3px -3px;
+    box-shadow: var(--shadow-lift);
+  }
+
+  .next-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+  }
+
+  @media (max-width: 860px) {
+    .body {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .meta {
+      position: static;
+    }
+  }
+</style>

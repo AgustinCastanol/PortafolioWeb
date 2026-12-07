@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import { localizePath, pick, useTranslations } from '../../i18n/ui';
+import { byStartDesc, formatPeriod } from '../../lib/dates';
+import type { Locale } from '../../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const entries = (await getCollection('experience')).map((e) => e.data).sort(byStartDesc);
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">{t('experience.kicker')}</p>
+      <h2 id="experience-title" class="section-title">
+        {t('experience.title')}
+      </h2>
+    </div>
+
+    <ol class="road" role="list">
+      {entries.map((entry) => (
+        <li class="stop reveal">
+          <span class:list={['stone', { current: entry.end === null }]} aria-hidden="true" />
+          <article class="panel">
+            <header>
+              <h3>
+                {pick(entry.role, locale)} <span class="company">@ {entry.company}</span>
+              </h3>
+              <p class="period">
+                {entry.end === null && <span class="now">{t('experience.current')}</span>}
+                <time datetime={entry.start}>{formatPeriod(entry.start, entry.end, locale)}</time>
+              </p>
+            </header>
+            <ul class="highlights">
+              {pick(entry.highlights, locale).map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            {entry.project && (
+              <a class="project-link" href={localizePath(`/projects/${entry.project.id}/`, locale)}>
+                {t('projects.caseStudy')} →
+              </a>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .road {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    padding: 0 0 0 var(--space-7);
+    list-style: none;
+  }
+
+  /* Dotted path the stepping stones sit on. */
+  .road::before {
+    content: '';
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.95rem;
+    border-left: 4px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+
+  .stop {
+    position: relative;
+  }
+
+  .stone {
+    position: absolute;
+    top: 1.35rem;
+    left: calc(-1 * var(--space-7) + 0.2rem);
+    width: 1.6rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--bg-sunken);
+    border: var(--border);
+  }
+
+  .stone.current {
+    background: var(--grass);
+  }
+
+  article {
+    padding: var(--space-5);
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-3);
+  }
+
+  h3 {
+    font-size: 1.35rem;
+  }
+
+  .company {
+    color: var(--grass-ink);
+  }
+
+  .period {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .now {
+    padding: 0 var(--space-2);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--sun);
+    color: var(--on-sun);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .highlights {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.2rem;
+    color: var(--ink-soft);
+  }
+
+  .highlights li::marker {
+    content: '◆  ';
+    color: var(--grass);
+    font-size: 0.8em;
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-top: var(--space-3);
+    font-weight: 800;
+    color: var(--grass-ink);
+  }
+
+  @media (max-width: 600px) {
+    .road {
+      padding-left: var(--space-6);
+    }
+
+    .stone {
+      left: calc(-1 * var(--space-6) + 0.2rem);
+    }
+  }
+</style>

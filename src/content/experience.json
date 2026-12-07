@@ -1,0 +1,101 @@
+[
+  {
+    "id": "la-nacion",
+    "company": "LA NACION",
+    "role": {
+      "en": "Full Stack Engineer · Bonvivir platform",
+      "es": "Full Stack Engineer · Plataforma Bonvivir"
+    },
+    "location": "Argentina",
+    "start": "2023-07",
+    "end": null,
+    "project": "bonvivir",
+    "highlights": {
+      "en": [
+        "Own the end-to-end architecture of Bonvivir's subscription platform, from subscription creation through billing, order preparation and dispatch.",
+        "Designed how previously disconnected business areas interoperate as a single system, replacing manual handoffs with automated flows.",
+        "Coordinate the engineering team's weekly delivery: scope, sequencing and technical decisions.",
+        "Platform recognised with the IWC 2025 award for Best E-commerce Website."
+      ],
+      "es": [
+        "Responsable de la arquitectura de punta a punta de la plataforma de suscripciones de Bonvivir: alta de suscripciones, facturación, preparación de pedidos y despacho.",
+        "Diseñé cómo áreas de negocio antes desconectadas interoperan como un único sistema, reemplazando traspasos manuales por flujos automatizados.",
+        "Coordino la entrega semanal del equipo de ingeniería: alcance, secuencia y decisiones técnicas.",
+        "Plataforma reconocida con el premio IWC 2025 a la Mejor Web de E-commerce."
+      ]
+    }
+  },
+  {
+    "id": "ave-architect",
+    "company": "AVE",
+    "role": { "en": "Solution Architect", "es": "Arquitecto de soluciones" },
+    "location": "Colombia",
+    "start": "2023-06",
+    "end": "2023-07",
+    "project": "ave",
+    "highlights": {
+      "en": [
+        "Defined the architecture standards and module boundaries the engineering team built against.",
+        "Established clean-architecture conventions so new modules could be added without reworking existing ones."
+      ],
+      "es": [
+        "Definí los estándares de arquitectura y los límites entre módulos sobre los que construyó el equipo.",
+        "Establecí convenciones de arquitectura limpia para sumar módulos nuevos sin rehacer los existentes."
+      ]
+    }
+  },
+  {
+    "id": "ave",
+    "company": "AVE",
+    "role": { "en": "Full Stack Engineer", "es": "Full Stack Engineer" },
+    "start": "2022-11",
+    "end": "2023-06",
+    "project": "ave",
+    "highlights": {
+      "en": [
+        "Built the platform from supplier quote to automated customer response to order and shipment management, projecting a 60% reduction in operating expenses.",
+        "Implemented CI/CD practices that cut deployment time by 80%.",
+        "Led the technology teams and proposed a shift in the agile methodology, increasing their delivery autonomy."
+      ],
+      "es": [
+        "Construí la plataforma desde la cotización del proveedor hasta la respuesta automática, el pedido y el envío, con una reducción proyectada del 60% en gastos operativos.",
+        "Implementé prácticas de CI/CD que redujeron un 80% el tiempo de despliegue.",
+        "Lideré los equipos de tecnología y propuse un cambio de metodología ágil que aumentó su autonomía de entrega."
+      ]
+    }
+  },
+  {
+    "id": "freelance",
+    "company": "Freelance",
+    "role": { "en": "Software Developer", "es": "Desarrollador de software" },
+    "location": "Argentina",
+    "start": "2022-03",
+    "end": "2022-07",
+    "highlights": {
+      "en": [
+        "Built and refactored web applications for clients moving to a modern stack without losing performance or functionality."
+      ],
+      "es": [
+        "Construí y refactoricé aplicaciones web para clientes que migraban a un stack moderno sin perder performance ni funcionalidad."
+      ]
+    }
+  },
+  {
+    "id": "vuce",
+    "company": "VUCE Argentina",
+    "role": { "en": "Full Stack Engineer", "es": "Full Stack Engineer" },
+    "start": "2021-07",
+    "end": "2022-08",
+    "project": "vuce",
+    "highlights": {
+      "en": [
+        "Built the web application where customs orders and related procedures are created, tracked and managed.",
+        "Migrated internal management apps and designed an automated back-office flow that replaced manual steps."
+      ],
+      "es": [
+        "Construí la aplicación web donde se crean, siguen y gestionan las órdenes aduaneras y sus trámites.",
+        "Migré aplicaciones internas y diseñé un flujo de back-office automatizado que reemplazó pasos manuales."
+      ]
+    }
+  }
+]

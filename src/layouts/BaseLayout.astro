@@ -1,0 +1,96 @@
+---
+import '@fontsource-variable/nunito';
+import '@fontsource-variable/pixelify-sans';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { localizePath, useTranslations } from '../i18n/ui';
+import { LOCALES, type Locale } from '../lib/locale';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  /** Locale-neutral path of this page (e.g. `/projects/ave/`), used for hreflang. */
+  path: string;
+  image?: string;
+}
+
+const { title, description, locale, path, image = '/og-image.png' } = Astro.props;
+const t = useTranslations(locale);
+const canonical = new URL(localizePath(path, locale), Astro.site);
+const ogImage = new URL(image, Astro.site);
+---
+
+<!doctype html>
+<html lang={locale} data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {LOCALES.map((alt) => (
+      <link rel="alternate" hreflang={alt} href={new URL(localizePath(path, alt), Astro.site)} />
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localizePath(path, 'en'), Astro.site)}
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#fff7ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1a2e" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Agustín Castañol" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_AR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <slot name="head" />
+
+    <script is:inline>
+      // Runs before first paint so the stored or system theme never flashes.
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {
+          /* storage blocked: fall back to the system preference */
+        }
+        if (theme !== 'day' && theme !== 'night') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      {t('nav.skip')}
+    </a>
+    <SiteHeader locale={locale} path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>
+
+<style is:global>
+  /* Native cross-document view transitions: zero JS, ignored where unsupported. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

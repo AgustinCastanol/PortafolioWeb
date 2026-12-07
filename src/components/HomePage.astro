@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IslandScene from './island/IslandScene.astro';
+import About from './sections/About.astro';
+import Contact from './sections/Contact.astro';
+import Experience from './sections/Experience.astro';
+import Hero from './sections/Hero.astro';
+import Projects from './sections/Projects.astro';
+import Skills from './sections/Skills.astro';
+import { getEntry } from 'astro:content';
+import { useTranslations } from '../i18n/ui';
+import { personJsonLd } from '../lib/seo';
+import type { Locale } from '../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const profile = await getEntry('profile', 'me');
+if (!profile) throw new Error('Missing profile entry');
+// `<` is escaped so the JSON can never close the script element early.
+const jsonLd = JSON.stringify(personJsonLd(profile.data, locale, Astro.site ?? Astro.url)).replace(
+  /</g,
+  '\\u003c'
+);
+---
+
+<BaseLayout title={t('meta.title')} description={t('meta.description')} locale={locale} path="/">
+  <script type="application/ld+json" slot="head" set:html={jsonLd} />
+  <Hero locale={locale}>
+    <IslandScene locale={locale} />
+  </Hero>
+  <About locale={locale} />
+  <Projects locale={locale} />
+  <Experience locale={locale} />
+  <Skills locale={locale} />
+  <Contact locale={locale} />
+</BaseLayout>
