@@ -18,7 +18,7 @@ Branch: `feat/astro-lowpoly-redesign` (from `develop` @ b448c85) · Delivery: `a
 | --- | --- | --- | --- | --- |
 | T1 | S1, S2, S6 | inline | done | a134ca9, 1e658b4 (verifier fixes) |
 | T2 | S3, S5, S6 | inline | done | 927d3ba |
-| T3 | S4 | inline | done | 0ba6ade, 9a43fc9, (verifier fixes commit) — verifier S4 PASS |
+| T3 | S4 | inline | done | 0ba6ade, 9a43fc9, 5f8163b — verifier S4 PASS |
 | T4 | S5 | inline | done | 65a2770 |
 | T5 | S5 | inline | done | 8225b39 |
 | T6 | S1, S5 | inline | done | 9a43fc9 (island cloud fix + og-image.svg removal), 8efc974 |
