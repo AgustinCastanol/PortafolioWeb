@@ -1,0 +1,181 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import { pick, useTranslations } from '../../i18n/ui';
+import type { Locale } from '../../lib/locale';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const repos = (await getCollection('openSource')).sort((a, b) => a.data.order - b.data.order);
+
+/** `…/pull/2347` or `…/issues/9` → `#2347`, the way GitHub refers to them. */
+const reference = (url: string) => `#${url.split('/').pop()}`;
+---
+
+<section id="open-source" class="section" aria-labelledby="open-source-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">{t('openSource.kicker')}</p>
+      <h2 id="open-source-title" class="section-title">
+        {t('openSource.title')}
+      </h2>
+      <p class="lead">{t('openSource.lead')}</p>
+    </div>
+
+    <ul class="repos" role="list">
+      {repos.map(({ data }) => (
+        <li class="repo panel reveal">
+          <div class="repo-head">
+            <h3>
+              <a href={data.url} target="_blank" rel="noopener">
+                <Icon name="github" size={22} />
+                <span>{data.repo}</span>
+              </a>
+            </h3>
+            <p class="repo-tags">
+              <span class="tag">{t(`openSource.role.${data.role}`)}</span>
+              <span class="tag">{data.language}</span>
+            </p>
+          </div>
+          <p class="summary">{pick(data.summary, locale)}</p>
+          <ul class="contributions" role="list">
+            {data.contributions.map((c) => (
+              <li class:list={['contribution', `contribution--${c.status}`]}>
+                <span class="status">{t(`openSource.status.${c.status}`)}</span>
+                <div>
+                  <a href={c.url} target="_blank" rel="noopener">
+                    <code>{c.title}</code> <span class="ref">{reference(c.url)}</span>
+                  </a>
+                  {c.note && <p class="note">{pick(c.note, locale)}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .repos {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .repo {
+    padding: var(--space-6);
+  }
+
+  .repo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .repo-head h3 {
+    font-size: 1.5rem;
+  }
+
+  .repo-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .repo-head a:hover span {
+    text-decoration: underline;
+  }
+
+  .repo-tags {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .summary {
+    max-width: 70ch;
+    margin-block: var(--space-3) var(--space-5);
+    color: var(--ink-soft);
+  }
+
+  .contributions {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .contribution {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-sunken);
+  }
+
+  .contribution--merged {
+    background: var(--surface);
+    box-shadow: 3px 3px 0 var(--line);
+  }
+
+  .status {
+    flex: none;
+    min-width: 7.5rem;
+    padding: 0.1rem 0.6rem;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .contribution--merged .status {
+    background: var(--grass);
+    color: #1a2d10;
+  }
+
+  .contribution a {
+    color: inherit;
+    font-weight: 700;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92rem;
+    overflow-wrap: anywhere;
+  }
+
+  .ref {
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .note {
+    margin-top: var(--space-2);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    .contribution {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+  }
+</style>

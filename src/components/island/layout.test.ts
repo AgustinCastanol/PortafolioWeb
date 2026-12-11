@@ -20,8 +20,8 @@ describe('landmarkSlots', () => {
     for (const { x, z } of slots) expect(Math.hypot(x, z)).toBeLessThanOrEqual(RADIUS);
   });
 
-  it('keeps landmarks apart so they never overlap', () => {
-    const slots = landmarkSlots(7, RADIUS);
+  it.each([7, 9])('keeps %i landmarks apart so they never overlap', (count) => {
+    const slots = landmarkSlots(count, RADIUS);
     for (const [i, a] of slots.entries()) {
       for (const b of slots.slice(i + 1)) {
         expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(1.6);

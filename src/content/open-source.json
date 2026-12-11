@@ -1,0 +1,40 @@
+[
+  {
+    "id": "gentle-ai",
+    "repo": "Gentleman-Programming/gentle-ai",
+    "url": "https://github.com/Gentleman-Programming/gentle-ai",
+    "role": "contributor",
+    "language": "Go",
+    "order": 1,
+    "summary": {
+      "en": "Open-source tool that configures the AI coding agents you already use, with a review engine that grades how risky each change is before it ships.",
+      "es": "Herramienta open source que configura los agentes de IA para programar que ya usás, con un motor de revisión que califica qué tan riesgoso es cada cambio antes de publicarlo."
+    },
+    "contributions": [
+      {
+        "status": "merged",
+        "title": "fix(review): classify webhook paths as security high risk",
+        "url": "https://github.com/Gentleman-Programming/gentle-ai/pull/2347",
+        "note": {
+          "en": "Webhook handlers own signature verification and credentials, but the risk classifier graded them medium and gave them a single review lens. Test-first fix that raises them to high risk and the full four-lens review, with zero regressions against a clean main baseline.",
+          "es": "Los handlers de webhooks manejan verificación de firmas y credenciales, pero el clasificador de riesgo los calificaba como riesgo medio y les daba una sola lente de revisión. Fix escrito con el test primero que los eleva a riesgo alto y a la revisión completa de cuatro lentes, sin regresiones frente a una línea base limpia de main."
+        }
+      },
+      {
+        "status": "proposed",
+        "title": "fix(update): route Windows beta upgrades to the go install @main target",
+        "url": "https://github.com/Gentleman-Programming/gentle-ai/pull/2607"
+      },
+      {
+        "status": "proposed",
+        "title": "fix(installcmd): add symlink step for engram on linux to improve DX",
+        "url": "https://github.com/Gentleman-Programming/gentle-ai/pull/10"
+      },
+      {
+        "status": "reported",
+        "title": "Bug: \"command not found: engram\" after successful installation via go install",
+        "url": "https://github.com/Gentleman-Programming/gentle-ai/issues/9"
+      }
+    ]
+  }
+]
