@@ -34,6 +34,7 @@ export const COLORS = {
   beak: '#f2a33a',
   mail: '#d9473f',
   window: '#3b4a6b',
+  kiosk: '#2f7d57',
   cloud: '#ffffff',
 } as const;
 
@@ -290,6 +291,63 @@ const mailbox = (): Model => ({
   height: 1.05,
 });
 
+/** A Buenos Aires street kiosk, where LA NACION's collections were sold. */
+const newsstand = (): Model => {
+  const covers: ColorKey[] = ['roof', 'dome', 'gold', 'wine', 'leafLight'];
+  const rack = covers.map((color, i) =>
+    box(0.13, 0.17, 0.02, -0.36 + i * 0.18, 0.24, 0.24, color, [-0.35, 0, 0])
+  );
+  const books: ColorKey[] = ['mail', 'cream', 'bird'];
+  const stack = books.map((color, i) =>
+    box(0.24, 0.06, 0.17, 0.6, 0.03 + i * 0.06, 0.42, color, [0, i * 0.25, 0])
+  );
+  return {
+    parts: [
+      box(0.9, 0.62, 0.5, 0, 0.31, -0.12, 'kiosk'),
+      box(1.1, 0.07, 0.76, 0, 0.66, -0.04, 'kiosk'),
+      box(0.72, 0.15, 0.04, 0, 0.78, 0.2, 'cream'),
+      box(0.6, 0.04, 0.045, 0, 0.78, 0.205, 'mail'),
+      box(0.56, 0.22, 0.03, 0, 0.47, 0.14, 'window'),
+      box(0.9, 0.04, 0.2, 0, 0.32, 0.24, 'woodDark'),
+      ...rack,
+      ...stack,
+      cylinder(0.12, 0.12, 0.02, 10, -0.6, 0.15, 0.4, 'slate', [0.3, 0, 0.2]),
+      box(0.16, 0.16, 0.12, -0.6, 0.08, 0.32, 'wood'),
+    ],
+    animated: [],
+    height: 0.95,
+  };
+};
+
+/** Market stall with wine, cheese and coffee, weighed on a scale: a comparator. */
+const market = (): Model => {
+  const awning = [0, 1, 2, 3, 4].map((i) =>
+    box(0.22, 0.04, 0.66, -0.44 + i * 0.22, 0.92, 0.08, i % 2 ? 'white' : 'roof', [0.35, 0, 0])
+  );
+  return {
+    parts: [
+      box(0.95, 0.4, 0.42, 0, 0.2, 0.05, 'wood'),
+      box(1.02, 0.05, 0.48, 0, 0.42, 0.05, 'woodDark'),
+      box(0.05, 0.95, 0.05, -0.47, 0.475, -0.17, 'woodDark'),
+      box(0.05, 0.95, 0.05, 0.47, 0.475, -0.17, 'woodDark'),
+      ...awning,
+      cylinder(0.05, 0.05, 0.2, 6, -0.3, 0.545, 0.05, 'wine'),
+      cylinder(0.02, 0.02, 0.09, 6, -0.3, 0.69, 0.05, 'wine'),
+      cylinder(0.13, 0.13, 0.1, 3, 0, 0.495, 0.1, 'gold'),
+      ball(0.12, 0.3, 0.54, 0.05, 'dirt'),
+      box(0.04, 0.5, 0.04, 0.66, 0.25, 0.38, 'slate'),
+      box(0.38, 0.03, 0.03, 0.66, 0.5, 0.38, 'slate'),
+      cylinder(0.08, 0.06, 0.03, 8, 0.49, 0.4, 0.38, 'gold'),
+      cylinder(0.08, 0.06, 0.03, 8, 0.83, 0.44, 0.38, 'gold'),
+      box(0.26, 0.16, 0.2, -0.62, 0.08, 0.4, 'wood'),
+      cylinder(0.035, 0.035, 0.12, 6, -0.68, 0.2, 0.4, 'wine'),
+      cylinder(0.035, 0.035, 0.12, 6, -0.56, 0.2, 0.4, 'wine'),
+    ],
+    animated: [],
+    height: 1.1,
+  };
+};
+
 export const MODELS: Record<Landmark, () => Model> = {
   vineyard,
   warehouse,
@@ -298,6 +356,8 @@ export const MODELS: Record<Landmark, () => Model> = {
   windmill,
   birdhouse,
   mailbox,
+  newsstand,
+  market,
 };
 
 /** The big tree in the plaza at the centre of the island. */

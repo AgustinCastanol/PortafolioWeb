@@ -10,6 +10,8 @@ export const LANDMARKS = [
   'birdhouse',
   'mailbox',
   'orchard',
+  'newsstand',
+  'market',
 ] as const;
 
 export type Landmark = (typeof LANDMARKS)[number];
@@ -23,4 +25,6 @@ export const LANDMARK_ACCENT: Record<Landmark, string> = {
   windmill: '#f2f0e6',
   birdhouse: '#4fa3c7',
   mailbox: '#f2a33a',
+  newsstand: '#2f8a5f',
+  market: '#c23a54',
 };

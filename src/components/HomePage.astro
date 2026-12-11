@@ -5,6 +5,7 @@ import About from './sections/About.astro';
 import Contact from './sections/Contact.astro';
 import Experience from './sections/Experience.astro';
 import Hero from './sections/Hero.astro';
+import OpenSource from './sections/OpenSource.astro';
 import Projects from './sections/Projects.astro';
 import Skills from './sections/Skills.astro';
 import { getEntry } from 'astro:content';
@@ -34,6 +35,7 @@ const jsonLd = JSON.stringify(personJsonLd(profile.data, locale, Astro.site ?? A
   </Hero>
   <About locale={locale} />
   <Projects locale={locale} />
+  <OpenSource locale={locale} />
   <Experience locale={locale} />
   <Skills locale={locale} />
   <Contact locale={locale} />

@@ -14,12 +14,14 @@
       "en": [
         "Own the end-to-end architecture of Bonvivir's subscription platform, from subscription creation through billing, order preparation and dispatch.",
         "Designed how previously disconnected business areas interoperate as a single system, replacing manual handoffs with automated flows.",
+        "Led the migration of the Bonvivir and Colecciones logistics integration from SAP HANA–based services to a new WMS, moving a 30K+ SKU warehouse in 3 months while both stores kept selling.",
         "Coordinate the engineering team's weekly delivery: scope, sequencing and technical decisions.",
         "Platform recognised with the IWC 2025 award for Best E-commerce Website."
       ],
       "es": [
         "Responsable de la arquitectura de punta a punta de la plataforma de suscripciones de Bonvivir: alta de suscripciones, facturación, preparación de pedidos y despacho.",
         "Diseñé cómo áreas de negocio antes desconectadas interoperan como un único sistema, reemplazando traspasos manuales por flujos automatizados.",
+        "Lideré la migración de la integración logística de Bonvivir y Colecciones desde servicios basados en SAP HANA a un nuevo WMS: trasladé un depósito de más de 30K SKU en 3 meses y ambas tiendas siguieron vendiendo.",
         "Coordino la entrega semanal del equipo de ingeniería: alcance, secuencia y decisiones técnicas.",
         "Plataforma reconocida con el premio IWC 2025 a la Mejor Web de E-commerce."
       ]

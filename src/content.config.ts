@@ -95,4 +95,26 @@ const credentials = defineCollection({
     }),
 });
 
-export const collections = { profile, projects, experience, skills, credentials };
+const openSource = defineCollection({
+  loader: file('src/content/open-source.json'),
+  schema: z.object({
+    repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/, 'Expected owner/name'),
+    url: z.url(),
+    role: z.enum(['author', 'contributor']),
+    language: z.string(),
+    order: z.number().int(),
+    summary: localized,
+    contributions: z
+      .array(
+        z.object({
+          status: z.enum(['merged', 'proposed', 'reported']),
+          title: z.string(),
+          url: z.url(),
+          note: localized.optional(),
+        })
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { profile, projects, experience, skills, credentials, openSource };

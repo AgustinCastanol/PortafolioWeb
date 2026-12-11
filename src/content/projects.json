@@ -40,9 +40,47 @@
     "links": { "demo": "https://bonvivir.com/" }
   },
   {
+    "id": "colecciones",
+    "title": "Colecciones LA NACION",
+    "order": 2,
+    "featured": true,
+    "landmark": "newsstand",
+    "image": "../assets/img/project-colecciones.png",
+    "role": {
+      "en": "Full Stack Engineer · Led the WMS migration @ LA NACION",
+      "es": "Full Stack Engineer · Lideré la migración al WMS @ LA NACION"
+    },
+    "summary": {
+      "en": "LA NACION's collectibles store (books, vinyl, hobbies and kids' collections). I led the migration of its logistics integration to a new warehouse management system.",
+      "es": "La tienda de coleccionables de LA NACION (libros, vinilos, hobbies y colecciones infantiles). Lideré la migración de su integración logística a un nuevo sistema de gestión de depósitos (WMS)."
+    },
+    "challenge": {
+      "en": "Colecciones and Bonvivir shipped through logistics services built on SAP HANA. Moving both stores to a new WMS meant relocating a 30K+ SKU warehouse under high uncertainty, without either store stopping sales.",
+      "es": "Colecciones y Bonvivir despachaban a través de servicios logísticos basados en SAP HANA. Pasar ambas tiendas a un nuevo WMS implicaba trasladar un depósito de más de 30K SKU con mucha incertidumbre y sin que ninguna de las dos dejara de vender."
+    },
+    "solution": {
+      "en": "I defined the migration architecture, its edge cases and risks, and estimated and optimized cost and timelines while building. I built the services for shipping orders, label generation and printing at picking, and stock reservation, and configured Tiendanube and VTEX for the new WMS.",
+      "es": "Definí la arquitectura de la migración, sus casos borde y riesgos, y estimé y optimicé costos y plazos mientras construíamos. Desarrollé los servicios de envío de pedidos, generación e impresión de etiquetas en el picking y reserva de stock, y configuré Tiendanube y VTEX para el nuevo WMS."
+    },
+    "outcomes": {
+      "en": [
+        "30K+ SKU warehouse moved to the new WMS in 3 months",
+        "Both stores kept selling through the logistics blackout",
+        "Shipping, label printing at picking and stock reservation running on the new WMS"
+      ],
+      "es": [
+        "Depósito de más de 30K SKU migrado al nuevo WMS en 3 meses",
+        "Ambas tiendas siguieron vendiendo durante el apagón logístico",
+        "Envíos, impresión de etiquetas en el picking y reserva de stock funcionando sobre el nuevo WMS"
+      ]
+    },
+    "tags": ["WMS", "SAP HANA", "Tiendanube", "VTEX", "Logistics"],
+    "links": { "demo": "https://colecciones.lanacion.com.ar/" }
+  },
+  {
     "id": "ave",
     "title": "AVE",
-    "order": 2,
+    "order": 3,
     "featured": true,
     "landmark": "warehouse",
     "image": "../assets/img/project-4.png",
@@ -81,7 +119,7 @@
   {
     "id": "vuce",
     "title": "VUCE",
-    "order": 3,
+    "order": 4,
     "featured": true,
     "landmark": "townhall",
     "image": "../assets/img/project-5.png",
@@ -109,9 +147,45 @@
     "links": { "demo": "https://ci.vuce.gob.ar/" }
   },
   {
+    "id": "planaplan",
+    "title": "Plan a Plan",
+    "order": 5,
+    "featured": true,
+    "landmark": "market",
+    "image": "../assets/img/project-planaplan.png",
+    "period": "2026",
+    "role": { "en": "Author · Full stack", "es": "Autor · Full stack" },
+    "summary": {
+      "en": "Subscription comparator for Argentina: it scores subscription clubs (wine, coffee, craft beer, cheese and more) on whether they include the essentials of their category and whether the price makes sense against the market.",
+      "es": "Comparador de suscripciones de Argentina: califica clubes de suscripción (vinos, café, cerveza artesanal, quesos y más) según si incluyen lo esencial de su categoría y si el precio tiene sentido frente al mercado."
+    },
+    "challenge": {
+      "en": "Comparing subscription clubs means cross-checking plans, prices and terms across many sites. The score had to be fair and explainable: built only from what each club publishes, without judging product quality.",
+      "es": "Comparar clubes de suscripción implica cruzar planes, precios y condiciones entre muchos sitios. El puntaje tenía que ser justo y explicable: armado solo con lo que publica cada club, sin juzgar la calidad del producto."
+    },
+    "solution": {
+      "en": "I built a server-rendered Astro site on Vercel that ships no client JavaScript. One validated catalog drives every page. The score weighs how many of the category's requirements a club meets (60%) against its unit price versus the category median (40%), and caps clubs that miss an essential. Visitors can compare up to three clubs side by side, and structured data, a sitemap and llms.txt serve search and answer engines.",
+      "es": "Construí un sitio Astro renderizado en servidor sobre Vercel que no envía JavaScript al cliente. Un único catálogo validado alimenta todas las páginas. El puntaje pondera cuántos requisitos de la categoría cumple cada club (60%) contra su precio por unidad frente a la mediana de la categoría (40%), y pone un tope a los clubes que no cumplen un esencial. Se pueden comparar hasta tres clubes lado a lado, y los datos estructurados, el sitemap y llms.txt sirven a buscadores y motores de respuesta."
+    },
+    "outcomes": {
+      "en": [
+        "21 real clubs across 6 categories, with official prices and sources",
+        "Zero client-side JavaScript: every page is rendered on the server and cached at the edge",
+        "Flags whether each club shows the legally required withdrawal button (Resolución 424/2020)"
+      ],
+      "es": [
+        "21 clubes reales en 6 categorías, con precios oficiales y fuentes",
+        "Cero JavaScript en el cliente: cada página se renderiza en el servidor y se cachea en el CDN",
+        "Indica si cada club muestra el botón de arrepentimiento que exige la ley (Resolución 424/2020)"
+      ]
+    },
+    "tags": ["Astro", "TypeScript", "SSR", "Vercel", "SEO"],
+    "links": { "demo": "https://planaplan.ar/" }
+  },
+  {
     "id": "fruit-map",
     "title": "Fruit Map",
-    "order": 4,
+    "order": 6,
     "featured": true,
     "landmark": "orchard",
     "image": "../assets/img/project-8.png",
@@ -125,7 +199,7 @@
   {
     "id": "industrial-iot",
     "title": "Industrial IoT",
-    "order": 5,
+    "order": 7,
     "landmark": "windmill",
     "image": "../assets/img/project-2.jpg",
     "summary": {
@@ -137,7 +211,7 @@
   {
     "id": "twitter-clone",
     "title": "Twitter Clone",
-    "order": 6,
+    "order": 8,
     "landmark": "birdhouse",
     "image": "../assets/img/project-1.jpg",
     "summary": {
@@ -150,7 +224,7 @@
   {
     "id": "diaries-api",
     "title": "Diaries REST API",
-    "order": 7,
+    "order": 9,
     "landmark": "mailbox",
     "image": "../assets/img/project-3.jpg",
     "summary": {
